@@ -4,6 +4,10 @@
 #include <fcntl.h>
 #include <sys/types.h>
 
+// To look at all the syscalls run by this program, run
+// $gcc system_vs_function.c -o system_vs_function.run
+// $strace ./system_vs_function.run
+
 int main(int argc, char *argv[]) {
   int fd = openat(AT_FDCWD, "file.txt", O_WRONLY|O_CREAT|O_TRUNC,  S_IRWXU);
 
@@ -12,7 +16,7 @@ int main(int argc, char *argv[]) {
 
   int fd_read = openat(AT_FDCWD, "file.txt", 0);
   unsigned char buffer[13];
-  // How many times is the system call read called?
+  // How many times is the system call read() called?
   for(int i=0; i<13; i++){
     int read_bytes = read(fd_read, buffer+i, 1);
   }
@@ -20,7 +24,7 @@ int main(int argc, char *argv[]) {
 
   FILE* fd_fread = fopen("file.txt", "r");
   unsigned char buffer_fread[13];
-  // How many times is C library function fread called?
+  // How many times is C library function fread() called?
   for(int i=0; i<13; i++){
     int read_bytes = fread(buffer_fread+i, sizeof(char), 1, fd_fread);
   }
