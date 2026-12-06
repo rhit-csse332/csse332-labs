@@ -1,9 +1,10 @@
-Run `make` first to compile files.
+This demo requires `perf`, which is too tedious to set up in WSL2.
 
-Demo requires `perf`, which can be installed via `sudo apt install linux-tools-common`
-
-To use `perf` to count average number of cycles spent in $$user$$ mode across 100 executions:
-`$perf stat -e cycles:u -r 100 ./syscall.run`
-
-To use `perf` to count average number of cycles spent in $$kernel$$ mode across 100 executions:
-`$perf stat -e cycles:k -r 100 ./syscall.run`
+As a summary, comparing `read()` and `fread()`'s number of cycles run on the processor as user / kernel:
+```
+       | read()            | fread()        |
+---------------------------------------------
+user   | 1,653,032 cycles  | 441,855 cycles |
+---------------------------------------------
+kernel | 21,037,106 cycles | 940,111 cycles |
+```
